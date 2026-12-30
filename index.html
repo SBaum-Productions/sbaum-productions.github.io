@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SBaum Productions</title>
+<meta name="claude:search" content="Website of the game studio SBaum Productions, presenting its game Ash: The Hollow March. Visitors read the story, look through the five worlds and the bosses, and download the free playtest for Windows or Android. Bold patchwork colour bands with in-game pictures. A game studio landing page or game website.">
+<meta name="description" content="SBaum Productions makes Ash: The Hollow March, an action RPG about a wooden puppet, a burned ledger and a lot of angry toys. Free playtest for Windows and Android.">
+<meta property="og:title" content="Ash: The Hollow March, by SBaum Productions">
+<meta property="og:description" content="Free playtest for Windows and Android.">
+<meta property="og:image" content="https://percs4dayz-sys.github.io/sbaum-productions/img/share.jpg">
+<meta property="og:url" content="https://percs4dayz-sys.github.io/sbaum-productions/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://percs4dayz-sys.github.io/sbaum-productions/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e8622a'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23241d42' stroke-width='1.5'/%3E%3Cg fill='%23241d42'%3E%3Ccircle cx='12.5' cy='12.5' r='2'/%3E%3Ccircle cx='19.5' cy='12.5' r='2'/%3E%3Ccircle cx='12.5' cy='19.5' r='2'/%3E%3Ccircle cx='19.5' cy='19.5' r='2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--night:#241d42;--rust:#a5360d;--clay:#b0101c;--teal:#0b5f5b;--cream:#fff3dc;--orange:#ffb03a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--night);color:var(--cream);color-scheme:dark;font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,50px)}
+h3{font-size:21px}
+p{margin:0;max-width:62ch}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* Page bands, sewn together with a running stitch */
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px);position:relative}
+.band::before{content:"";position:absolute;inset:9px 0 auto;border-top:3px dashed #fff3dc80}
+.in{max-width:1240px;margin:auto;display:grid;gap:clamp(24px,3.5vw,44px)}
+
+header{position:absolute;z-index:2;inset:0 0 auto;padding:18px max(5vw,18px);display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between}
+.brand{font-size:20px;text-decoration:none}
+nav{display:flex;gap:22px}
+nav a{padding:10px 0;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:transparent}
+nav a:hover{text-decoration-color:var(--orange)}
+
+.hero{position:relative;min-height:min(94vh,860px);display:grid;align-items:end;padding:120px max(5vw,18px) clamp(40px,6vw,76px);background:var(--night)}
+.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:62% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1b1533e6 0,#1b1533b8 36%,#1b153300 62%),linear-gradient(#1b1533b0 0,#1b153300 22%)}
+.pitch{position:relative;z-index:1;display:grid;gap:20px;max-width:560px}
+h1{font-size:clamp(76px,12vw,150px);line-height:.88}
+h1 small{display:block;font-size:.27em;line-height:1.1;margin-top:.45em}
+.pitch p{font-size:19px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 24px;border-radius:10px;background:var(--orange);color:#2a1206;font-weight:700;font-size:18px;text-decoration:none}
+.btn:hover{background:#ffc566}
+
+.story{background:var(--rust)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.text{display:grid;gap:18px}
+figure{margin:0}
+.trailer{position:relative}
+.trailer img,.trailer video{border-radius:12px;width:100%;display:block}
+.trailer figcaption{position:absolute;left:16px;bottom:16px;background:var(--cream);color:#2a1206;font-weight:700;padding:8px 16px;border-radius:8px}
+
+.worlds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.worlds figure{grid-column:span 2}
+.worlds figure:nth-child(-n+2){grid-column:span 3}
+.worlds img{border-radius:12px;aspect-ratio:16/9;object-fit:cover}
+figcaption{padding-top:12px}
+figcaption p{margin-top:4px}
+
+.foes{background:var(--clay)}
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.cast img{border-radius:12px}
+.big{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);align-items:center}
+.big img{border-radius:12px}
+blockquote{margin:0;font:400 clamp(22px,2.7vw,33px)/1.2 "Bowlby One",Impact,sans-serif}
+.note{font-size:15px}
+
+.fight{background:#3a2f68}
+.fight ul{margin:0;padding:0;list-style:none;display:grid;gap:16px}
+.fight .two{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.fight img{border-radius:12px}
+
+.get{background:var(--teal)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.cards>div{display:grid;gap:16px;align-content:start}
+.cards h3{font-size:28px}
+.cards ol{margin:0;padding-left:1.3em}
+.cards li{padding:3px 0 3px 4px}
+.cards .btn{justify-self:start}
+
+.tips{background:var(--orange);color:#2a1206}
+.tips::before{border-color:#2a120680}
+.tips .two{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.tips svg{width:100%;max-width:320px;justify-self:center}
+.tips .btn{justify-self:start;background:#2a1206;color:var(--cream)}
+.tips .btn:hover{background:#4a2410}
+
+footer{padding:34px max(5vw,18px);background:#171129}
+footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}
+
+@media(max-width:820px){
+ .two,.fight .two,.tips .two,.big,.cards{grid-template-columns:minmax(0,1fr)}
+ .tips svg{max-width:220px}
+ .worlds figure,.worlds figure:nth-child(-n+2){grid-column:span 6}
+ .cast{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.mail{padding:10px 0;font-weight:700;text-underline-offset:4px}
+
+@media(max-width:900px){
+ .hero{min-height:0;padding-top:min(104vw,500px)}
+ .hero>img{height:min(118vw,600px);object-position:74% 50%}
+ .hero::after{height:min(118vw,600px);bottom:auto;background:linear-gradient(#1b1533c0 0,#1b153300 30%,#241d4200 62%,#241d42 100%)}
+}
+@media(max-width:620px){
+ .btns{display:grid}
+ .cards .btn{justify-self:stretch}
+ nav{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#top">SBaum Productions</a>
+ <nav aria-label="Main"><a href="#story">Story</a><a href="#worlds">Worlds</a><a href="#bosses">Bosses</a><a href="#download">Download</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+ <img src="img/road.jpg" alt="Pip, a small wooden puppet in a scarf, walks a moonlit cobbled road between purple tombs towards a teddy bear with a mallet." width="1600" height="900" fetchpriority="high">
+ <div class="pitch">
+  <h1>Ash <small>The Hollow March</small></h1>
+  <p>You are a wooden puppet, woken by falling ash on the night your maker was killed. Go and find out who did it. Try not to sign anything.</p>
+  <div class="btns">
+   <a class="btn" href="https://github.com/percs4dayz-sys/Ash-The-Hollow-March/releases/latest/download/Ash-The-Hollow-March-Windows-x64.zip">Download for Windows</a>
+   <a class="btn" href="https://github.com/percs4dayz-sys/Ash-The-Hollow-March/releases/latest/download/Ash-Android.apk">Download for Android</a>
+  </div>
+  <p class="note">Free playtest. Still being made, already playable.</p>
+ </div>
+</section>
+
+<section class="band story" id="story">
+ <div class="in two">
+  <div class="text">
+   <h2>The Great Ledger burned. The debts, somehow, did not.</h2>
+   <p>Every debt anyone ever owed was written in one enormous book. Then the book went up in flames, and its ash has been falling on the Hollow March ever since, waking up things that were never meant to walk.</p>
+   <p>Pip is one of them. His maker, the old man, answered three slow knocks at the workshop door and never came back. Now every boss in the land swears they were the one who did it, usually while swinging something heavy.</p>
+  </div>
+  <!-- TRAILER: when the video is ready, replace the <img> and <figcaption> below with
+       <video src="trailer.mp4" poster="img/workshop.jpg" controls playsinline></video> -->
+  <figure class="trailer">
+   <img src="img/workshop.jpg" alt="The old man carves at his bench by candlelight, with puppets hanging from the shelves behind him." width="1600" height="900" loading="lazy">
+   <figcaption>Trailer coming soon</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band" id="worlds">
+ <div class="in">
+  <h2>Five handmade worlds, none of them well</h2>
+  <div class="worlds">
+   <figure><img src="img/claypits.jpg" alt="A red clay wrestling ring with a sign reading The Lump Sum, all sales final." width="1200" height="675" loading="lazy"><figcaption><h3>The Claypits</h3><p>Everything here has been somebody else at least twice.</p></figcaption></figure>
+   <figure><img src="img/inkwell.jpg" alt="Pip beside a glowing spool in a black and white cartoon town." width="1200" height="675" loading="lazy"><figcaption><h3>The Inkwell</h3><p>A picture in one reel. Nobody has been paid.</p></figcaption></figure>
+   <figure><img src="img/laststop.jpg" alt="A steam train waits under a huge cartoon sun." width="1200" height="675" loading="lazy"><figcaption><h3>The Last Stop</h3><p>All change. There is nowhere to change to.</p></figcaption></figure>
+   <figure><img src="img/washworks.jpg" alt="Pip under the sign for the Washworks doll hospital and laundry." width="1200" height="675" loading="lazy"><figcaption><h3>The Washworks</h3><p>All toys have been washed. Wash again.</p></figcaption></figure>
+   <figure><img src="img/cradle.jpg" alt="Pip on a patchwork hillside at night, near a toll gate guarded by a bear." width="1200" height="675" loading="lazy"><figcaption><h3>The Cradle</h3><p>Something up north is snoring.</p></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band foes" id="bosses">
+ <div class="in">
+  <h2>Everyone here wants to hit you with something</h2>
+  <div class="big">
+   <img src="img/lumpsum.jpg" alt="The Lump Sum, a huge furious heap of rainbow clay with smaller lumps shouting from underneath." width="1000" height="667" loading="lazy">
+   <div class="text">
+    <blockquote>“I squashed the old man! Flat as a pancake! ...Probably! I don’t remember stuff, I’m clay!”</blockquote>
+    <p>The Lump Sum, boss of the Claypits. Hit him hard enough and there are more of him.</p>
+   </div>
+  </div>
+  <div class="cast">
+   <figure><img src="img/encore.jpg" alt="Sir Encore, a grandfather clock in a wig and blue coat, raising a clock-hand sword." width="1000" height="667" loading="lazy"><figcaption><h3>Sir Encore</h3><p>Every swing deserves a second bow.</p></figcaption></figure>
+   <figure><img src="img/pete.jpg" alt="Pot-Lid Pete, a green brute with a colander helmet, a wooden spoon and a pot-lid shield." width="1000" height="667" loading="lazy"><figcaption><h3>Pot-Lid Pete</h3><p>Shields up, lads.</p></figcaption></figure>
+   <figure><img src="img/mallet.jpg" alt="Big Mallet, a red butcher leaning on a huge meat tenderiser." width="1000" height="667" loading="lazy"><figcaption><h3>Big Mallet</h3><p>Everything’s a nail if you swing hard enough.</p></figcaption></figure>
+   <figure><img src="img/wiggle.jpg" alt="The Big Wiggle, a giant striped worm bursting out of the ground." width="1000" height="667" loading="lazy"><figcaption><h3>The Big Wiggle</h3><p>It wiggles, threateningly.</p></figcaption></figure>
+  </div>
+  <p class="note">Character pictures are concept art.</p>
+ </div>
+</section>
+
+<section class="band fight">
+ <div class="in two">
+  <img src="img/fireball.jpg" alt="Pip throws a fireball at a row of teddy bear debt collectors." width="952" height="506" loading="lazy">
+  <div class="text">
+   <h2>Blade, gun or wand</h2>
+   <ul>
+    <li><b>Fights that bite back.</b> Enemies show you the swing, then punish you for ignoring it. Block, parry, roll, or get flattened.</li>
+    <li><b>Loot worth arguing over.</b> Random stats, legendary powers, and weapons made from whatever each world had lying around.</li>
+    <li><b>Builds with bad intentions.</b> A big skill tree, called the Black Ledger, and free refunds at every rest.</li>
+    <li><b>A golden thread.</b> Lost? Follow it. It always knows the way home.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band get" id="download">
+ <div class="in">
+  <div class="text">
+   <h2>Play the free playtest</h2>
+   <p>These buttons always give you the newest public version.</p>
+  </div>
+  <div class="cards">
+   <div>
+    <h3>Windows</h3>
+    <p>64-bit Windows. Keyboard or controller. About 380 MB.</p>
+    <a class="btn" href="https://github.com/percs4dayz-sys/Ash-The-Hollow-March/releases/latest/download/Ash-The-Hollow-March-Windows-x64.zip">Download for Windows</a>
+    <ol><li>Extract the whole ZIP.</li><li>Open Ash.exe, and keep Ash.pck next to it.</li><li>Windows may warn you, because the game isn’t signed yet.</li></ol>
+   </div>
+   <div>
+    <h3>Android</h3>
+    <p>64-bit phone. A Bluetooth or USB controller is required. About 380 MB.</p>
+    <a class="btn" href="https://github.com/percs4dayz-sys/Ash-The-Hollow-March/releases/latest/download/Ash-Android.apk">Download for Android</a>
+    <ol><li>Connect your controller.</li><li>Open the downloaded file and allow the install.</li><li>This version is experimental, so speed depends on your phone.</li></ol>
+   </div>
+  </div>
+  <p class="note">Ash has swearing in it. Turn on Clean mouth in the options to keep it to playground insults.</p>
+ </div>
+</section>
+<section class="band tips" id="tips">
+ <div class="in two">
+  <svg viewBox="0 0 300 300" role="img" aria-label="A glass jar with a few coins, a button and a tooth in it, labelled Tips, all sales final.">
+   <ellipse cx="150" cy="280" rx="112" ry="12" fill="#c97a12"/>
+   <path d="M78 62h144v16c0 14 24 22 24 48v130q0 24-24 24H78q-24 0-24-24V126c0-26 24-34 24-48z" fill="#fff3dc" stroke="#2a1206" stroke-width="7"/>
+   <path d="M58 226h184v30q0 20-20 20H78q-20 0-20-20z" fill="#e8622a"/>
+   <g stroke="#2a1206" stroke-width="5">
+    <ellipse cx="96" cy="226" rx="27" ry="13" fill="#ffb03a"/><ellipse cx="150" cy="231" rx="27" ry="13" fill="#ffc566"/><ellipse cx="205" cy="225" rx="27" ry="13" fill="#ffb03a"/>
+    <circle cx="124" cy="205" r="19" fill="#0b8a83"/>
+    <path d="M166 190q13-9 26 0 6 12-1 30-7 6-10-7-4-6-7 0-3 12-9 7-6-18 1-30z" fill="#fff"/>
+    <rect x="68" y="34" width="164" height="32" rx="9" fill="#b0101c"/>
+    <path d="M122 50h56" stroke-width="7" stroke-linecap="round"/>
+    <rect x="80" y="106" width="140" height="66" rx="6" fill="#ffb03a" transform="rotate(-3 150 139)"/>
+   </g>
+   <g fill="#2a1206"><circle cx="119" cy="200" r="3"/><circle cx="129" cy="200" r="3"/><circle cx="119" cy="210" r="3"/><circle cx="129" cy="210" r="3"/>
+   <g transform="rotate(-3 150 139)" text-anchor="middle"><text x="150" y="141" font-family="Bowlby One,Impact,sans-serif" font-size="32">Tips</text><text x="150" y="161" font-family="Atkinson Hyperlegible,Verdana,sans-serif" font-weight="700" font-size="15">All sales final</text></g></g>
+  </svg>
+  <div class="text">
+   <h2>The tip jar</h2>
+   <p>Ash is free. The Soot Bear is furious about this and has asked us to put out a jar.</p>
+   <p>Tips are optional, will not reduce your debt, and get you nothing in the game except the bear’s grudging respect. He would also have accepted teeth, but we checked, and we can’t.</p>
+   <a class="btn" href="https://www.paypal.com/paypalme/StevenBaumgardner91">Feed the jar with PayPal</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer id="contact"><div><span class="brand">SBaum Productions</span><a class="mail" href="mailto:stevenbaumgardner91@outlook.com">stevenbaumgardner91@outlook.com</a><span>Ash: The Hollow March. © 2026 SBaum Productions.</span></div></footer>
+</body>
+</html>
