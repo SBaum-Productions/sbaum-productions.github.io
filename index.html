@@ -59,8 +59,11 @@ h1 small{display:block;font-size:.27em;line-height:1.1;margin-top:.45em}
 .text{display:grid;gap:18px}
 figure{margin:0}
 .trailer{position:relative}
-.trailer img,.trailer video{border-radius:12px;width:100%;display:block}
-.trailer figcaption{position:absolute;left:16px;bottom:16px;background:var(--cream);color:#2a1206;font-weight:700;padding:8px 16px;border-radius:8px}
+.trailer video{border-radius:12px;width:100%;height:auto;aspect-ratio:16/9;display:block;background:#000}
+.trailer button{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;min-height:56px;padding:12px 24px 12px 18px;border:0;border-radius:10px;background:var(--orange);color:#2a1206;font:700 18px "Atkinson Hyperlegible",Verdana,sans-serif;white-space:nowrap;cursor:pointer}
+.trailer button:hover{background:#ffc566}
+.trailer button svg{width:28px;height:28px;fill:currentColor}
+.trailer button[hidden]{display:none}
 
 .worlds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
 .worlds figure{grid-column:span 2}
@@ -149,11 +152,9 @@ footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px
    <p>Then ash drifted in through the open door, one flake landed on Pip’s head, and his fingers moved. All he has is a crooked teal scarf, and a golden thread from Nan Bobbin across the road.</p>
    <p>There’s no shortage of suspects. Every big boss brags that they killed the old man, and every one of them, once beaten, blames somebody else.</p>
   </div>
-  <!-- TRAILER: when the video is ready, replace the <img> and <figcaption> below with
-       <video src="trailer.mp4" poster="img/workshop.jpg" controls playsinline></video> -->
   <figure class="trailer">
-   <img src="img/workshop.jpg" alt="The old man carves at his bench by candlelight, with puppets hanging from the shelves behind him." width="1600" height="900" loading="lazy">
-   <figcaption>Trailer coming soon</figcaption>
+   <video id="trailer" src="trailer.mp4" poster="img/trailer.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="Trailer for Ash: The Hollow March"></video>
+   <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>Watch the trailer</button>
   </figure>
  </div>
 </section>
@@ -258,6 +259,14 @@ footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px
 
 <footer id="contact"><div><span class="brand">SBaum Productions</span><a class="mail" href="mailto:stevenbaumgardner91@outlook.com">stevenbaumgardner91@outlook.com</a><span>Ash: The Hollow March. © 2026 SBaum Productions.</span></div></footer>
 <script>
+// The big button starts the trailer with sound, then gets out of the way.
+{
+ const v=document.getElementById('trailer'),b=document.getElementById('play');
+ v.controls=false;
+ b.addEventListener('click',()=>{v.controls=true;v.focus();v.play().catch(()=>{b.hidden=false})});
+ v.addEventListener('play',()=>{b.hidden=true;v.controls=true});
+ v.addEventListener('ended',()=>{b.hidden=false});
+}
 // Shows the newest public version number, straight from the game's release page.
 {
  const show=v=>{for(const e of document.querySelectorAll('.ver'))e.textContent=`Current version: ${v}.`};
