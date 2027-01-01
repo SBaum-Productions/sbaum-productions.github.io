@@ -8,7 +8,7 @@
 <meta name="description" content="SBaum Productions makes Ash: The Hollow March, an action RPG about a wooden puppet hunting for whoever killed his maker, in a world of very angry toys. Free playtest for Windows and Android.">
 <meta property="og:title" content="Ash: The Hollow March, by SBaum Productions">
 <meta property="og:description" content="Free playtest for Windows and Android.">
-<meta property="og:image" content="https://sbaum-productions.github.io/img/share.jpg">
+<meta property="og:image" content="https://sbaum-productions.github.io/img/hero-wolf.png">
 <meta property="og:url" content="https://sbaum-productions.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -48,8 +48,14 @@ h1 small{display:block;font-size:.27em;line-height:1.1;margin-top:.45em}
 .pitch p{font-size:19px;max-width:560px}
 .hero .ver{display:block}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 24px;border-radius:10px;background:var(--orange);color:#2a1206;font-weight:700;font-size:18px;text-decoration:none}
-.btn:hover{background:#ffc566}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 24px;border-radius:10px;background:var(--orange);color:#2a1206;font-weight:700;font-size:18px;text-decoration:none;transition:transform .16s ease,background .16s ease,box-shadow .16s ease;box-shadow:0 6px 20px #00000040}
+.btn:hover{background:#ffc566;transform:translateY(-2px);box-shadow:0 10px 26px #00000055}
+.cast figure img,.worlds figure img{transition:transform .22s ease,box-shadow .22s ease;box-shadow:0 10px 28px #00000045}
+.cast figure:hover img,.worlds figure:hover img{transform:translateY(-3px);box-shadow:0 16px 34px #00000060}
+.news{background:#2d2353}
+.news ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.news li{background:#1b1533b8;border:1px solid #fff3dc28;border-radius:12px;padding:18px 20px}
+.news li b{display:block;color:var(--orange);margin-bottom:4px;font-size:17px}
 .dl{gap:14px;padding:12px 22px;line-height:1.2;justify-content:flex-start}
 .dl svg{width:30px;height:30px;flex:none;fill:currentColor}
 .dl small{display:block;font-size:15px;font-weight:400}
@@ -74,7 +80,7 @@ figcaption p{margin-top:4px}
 
 .foes{background:var(--clay)}
 .cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
-.cast img{border-radius:12px}
+.cast img{border-radius:12px;aspect-ratio:3/2;object-fit:cover;object-position:center 22%}
 .big{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);align-items:center}
 .big img{border-radius:12px}
 blockquote{margin:0;font:400 clamp(22px,2.7vw,33px)/1.2 "Bowlby One",Impact,sans-serif}
@@ -132,7 +138,7 @@ footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px
 
 <main id="top">
 <section class="hero">
- <img src="img/road.jpg" alt="Pip, a small wooden puppet in a scarf, walks a moonlit cobbled road between purple tombs towards a teddy bear with a mallet." width="1600" height="900" fetchpriority="high">
+ <img src="img/hero-wolf.png" alt="Pip, a wooden puppet with a teal scarf, slides under The Big Bad Wolf's claw in a moonlit stitched forest." width="1600" height="900" fetchpriority="high">
  <div class="pitch">
   <h1>Ash <small>The Hollow March</small></h1>
   <p>You are Pip, a wooden puppet woken by falling ash on the night your maker was killed. Go and find out who did it.</p>
@@ -156,6 +162,18 @@ footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px
    <video id="trailer" src="trailer.mp4" poster="img/trailer.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="Trailer for Ash: The Hollow March"></video>
    <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>Watch the trailer</button>
   </figure>
+ </div>
+</section>
+
+<section class="band news" id="new">
+ <div class="in">
+  <h2>What’s new in v0.9.0</h2>
+  <ul>
+   <li><b>Full ElevenLabs voice cast</b>Every major character, merchant, and boss—plus 25 new Pip shouts, 45 enemy taunts/groans/last words, and a narrator from the clouds.</li>
+   <li><b>20 random respawn roasts</b>Every time Pip comes apart and wakes at a spool, the clouds have a fresh insult waiting.</li>
+   <li><b>7 new rigged bosses</b>Sculpted and animated in Blender 5.3 with cel-ink shading and telegraphed movesets: Mother Mint, Bear of Very Little Bowel, The Bulkhead, Miss Static, Sir Ricochet, Bouncing Stripe, and Patchwork Mule.</li>
+   <li><b>TimberTown crafting &amp; offhand fixes</b>Craft Lincoln logs and building blocks at Gramps’ bench. Parish Bruiser starts with a real Pot-Lid Shield, shields and magic offhands stay visible in hand, and Robin Hood’s bow arm only shows while drawing.</li>
+  </ul>
  </div>
 </section>
 
@@ -185,10 +203,14 @@ footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px
   <div class="cast">
    <figure><img src="img/encore.jpg" alt="Sir Encore, a grandfather clock in a wig and blue coat, raising a clock-hand sword." width="1000" height="667" loading="lazy"><figcaption><h3>Sir Encore</h3><p>Every swing deserves a second bow.</p></figcaption></figure>
    <figure><img src="img/pete.jpg" alt="Pot-Lid Pete, a green brute with a colander helmet, a wooden spoon and a pot-lid shield." width="1000" height="667" loading="lazy"><figcaption><h3>Pot-Lid Pete</h3><p>Shields up, lads.</p></figcaption></figure>
-   <figure><img src="img/mallet.jpg" alt="Big Mallet, a red butcher leaning on a huge meat tenderiser." width="1000" height="667" loading="lazy"><figcaption><h3>Big Mallet</h3><p>Everything’s a nail if you swing hard enough.</p></figcaption></figure>
+   <figure><img src="img/mallet.jpg" alt="Big Mallet, a red butcher leaning on a huge meat tenderiser." width="1000" height="667" loading="lazy"><figcaption><h3>Big Mallet</h3><p>If it doesn’t lie flat, I’m not done.</p></figcaption></figure>
    <figure><img src="img/wiggle.jpg" alt="The Big Wiggle, a giant striped worm bursting out of the ground." width="1000" height="667" loading="lazy"><figcaption><h3>The Big Wiggle</h3><p>It wiggles, threateningly.</p></figcaption></figure>
+   <figure><img src="img/wolf.png" alt="The Big Bad Wolf with stitched bellows strapped to his chest." width="1000" height="667" loading="lazy"><figcaption><h3>The Big Bad Wolf</h3><p>Big tracks in fresh ash. Still hungry.</p></figcaption></figure>
+   <figure><img src="img/robin.png" alt="Robin Hood kneeling in the moonlit grove with his bow drawn." width="1000" height="667" loading="lazy"><figcaption><h3>Robin Hood</h3><p>Takes your spare drops for the poor box.</p></figcaption></figure>
+   <figure><img src="img/sleeper.png" alt="The Sleeper, a stitched plush horror up past the north hem." width="1000" height="667" loading="lazy"><figcaption><h3>The Sleeper</h3><p>Something up north is finally waking up.</p></figcaption></figure>
+   <figure><img src="img/road.jpg" alt="A Soot Bear guarding the moonlit cobbled road." width="1000" height="667" loading="lazy"><figcaption><h3>Soot Bears</h3><p>Stitched bullies patrolling the Lumpy Road.</p></figcaption></figure>
   </div>
-  <p class="note">Character pictures are concept art.</p>
+  <p class="note">Every boss above is in the playable build (shown with concept/render art).</p>
  </div>
 </section>
 
@@ -196,7 +218,7 @@ footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px
  <div class="in two">
   <img src="img/weapons.jpg" alt="Pip with a sword, a rifle, a wand throwing a fireball, and a spiked mallet." width="1136" height="1248" loading="lazy">
   <div class="text">
-   <h2>Blade, gun or wand</h2>
+   <h2>Blade, gun, wand — or mallet</h2>
    <ul>
     <li><b>Fights that bite back.</b> Enemies show you the swing, then punish you for ignoring it. Block, parry, roll, or get flattened.</li>
     <li><b>Loot worth arguing over.</b> Random stats, legendary powers, and weapons made from whatever each world had lying around.</li>
@@ -216,13 +238,13 @@ footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px
   <div class="cards">
    <div>
     <h3>Windows</h3>
-    <p>64-bit Windows. Keyboard or controller. About 390 MB.</p>
+    <p>64-bit Windows. Keyboard or controller. About 404 MB.</p>
     <a class="btn dl" href="https://github.com/SBaum-Productions/Ash-The-Hollow-March/releases/latest/download/Ash-The-Hollow-March-Windows-x64.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.4 10.5 4.3v7.2H3zM11.7 4.1 21 2.8v8.7h-9.3zM3 12.7h7.5v7.2L3 18.8zM11.7 12.7H21v8.7l-9.3-1.3z"/></svg><span>Download for Windows<small>PC, ZIP file</small></span></a>
     <ol><li>Extract the whole ZIP.</li><li>Open Ash.exe, and keep Ash.pck next to it.</li><li>Windows may warn you, because the game isn’t signed yet.</li></ol>
    </div>
    <div>
     <h3>Android</h3>
-    <p>64-bit phone. A Bluetooth or USB controller is required. About 390 MB.</p>
+    <p>64-bit phone. A Bluetooth or USB controller is required. About 397 MB.</p>
     <a class="btn dl" href="https://github.com/SBaum-Productions/Ash-The-Hollow-March/releases/latest/download/Ash-Android.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.5h8A2.5 2.5 0 0 1 18.500 4v16a2.500 2.500 0 0 1-2.500 2.500H8A2.500 2.500 0 0 1 5.500 20V4A2.500 2.500 0 0 1 8 1.500zM7.500 5v12.500h9V5zM12 18.700a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400z"/></svg><span>Download for Android<small>Phone, APK file</small></span></a>
     <ol><li>Connect your controller.</li><li>Open the downloaded file and allow the install.</li><li>This version is experimental, so speed depends on your phone.</li></ol>
    </div>
